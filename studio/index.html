@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Coco Studio</title>
+<script>
+  // Passerelle du bouton Hypello (mot-clé STUDIO) vers la page Patreon.
+  // Hors d'Instagram : on part tout de suite sur Patreon.
+  // Instagram sur iPhone : ios.html demande à Instagram d'ouvrir le navigateur du téléphone.
+  // Instagram sur Android : la page s'affiche avec un bouton qui ouvre le navigateur (Android exige un vrai toucher).
+  var CIBLE = "https://www.patreon.com/cw/Cocolabs/home";
+  var ua = navigator.userAgent || "";
+  var dansInstagram = /Instagram/i.test(ua);
+  var iphone = /iPhone|iPad|iPod/i.test(ua);
+  if (!dansInstagram) {
+    location.replace(CIBLE);
+  } else if (iphone) {
+    location.replace("ios.html");
+  }
+</script>
+<style>
+  :root { --fond: #fafafa; --texte: #1c1c1e; --gris: #6b6b70; --trait: #e3e3e6; --bouton: #1c1c1e; --sur-bouton: #fafafa; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond: #111113; --texte: #ececee; --gris: #9a9aa0; --trait: #2a2a2e; --bouton: #ececee; --sur-bouton: #111113; }
+  }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 300 17px/1.5 Inter, system-ui, -apple-system, sans-serif; }
+  main { max-width: 420px; margin: 0 auto; padding: 64px 20px; text-align: center; }
+  h1 { font-weight: 400; font-size: 28px; margin: 0 0 8px; }
+  p { margin: 0 0 28px; color: var(--gris); }
+  .bouton { display: block; padding: 16px; border-radius: 12px; background: var(--bouton); color: var(--sur-bouton);
+            font-weight: 500; text-decoration: none; margin-bottom: 20px; }
+  .aide { font-size: 15px; }
+  .ici { font-size: 14px; color: var(--gris); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Coco Studio</h1>
+  <p>Open it in your browser, where you're already logged in to Patreon.</p>
+  <a class="bouton" id="ouvrir" href="https://www.patreon.com/cw/Cocolabs/home">Open in my browser</a>
+  <p class="aide">Nothing happened? Tap ⋮ in the top corner, then “Open in Chrome” or “Open in browser”.</p>
+  <a class="ici" href="https://www.patreon.com/cw/Cocolabs/home">Continue here instead</a>
+</main>
+<script>
+  // Android : intent:// ouvre le navigateur par défaut ; s'il échoue, la page Patreon s'ouvre ici quand même.
+  if (/Android/i.test(ua)) {
+    var sansSchema = CIBLE.replace(/^https?:\/\//, "");
+    document.getElementById("ouvrir").href = "intent://" + sansSchema +
+      "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;" +
+      "S.browser_fallback_url=" + encodeURIComponent(CIBLE) + ";end";
+  }
+</script>
+</body>
+</html>
